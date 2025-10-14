@@ -106,3 +106,22 @@ MIT License - свободно используйте и модифицируй�
 ---
 
 **Наслаждайтесь игрой в шахматы!** ♔♛
+
+
+## Web версия (2D/3D)
+
+- Папка: `web/app`
+- 2D: откройте `index.html`
+- 3D: откройте `chess3d.html` (Three.js)
+
+### Быстрый старт
+```bash
+cd web/app
+python3 -m http.server 8000
+# Откройте http://localhost:8000 или http://localhost:8000/chess3d.html
+```
+
+### Особенности
+- 2D интерфейс с AI
+- 3D режим с освещением, тенями и вращением
+- PWA: `manifest.json`, `sw.js`
