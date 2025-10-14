@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>♟️ Шахматы</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♟️ Шахматы</h1>
+            <div class="game-info">
+                <div class="turn-indicator">
+                    <span id="currentTurn">Ход белых</span>
+                </div>
+                <div class="score">
+                    <span id="score">0:0</span>
+                </div>
+            </div>
+            <div style="margin-top: 15px;">
+                <a href="chess3d.html" style="display: inline-block; padding: 10px 20px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                    🎮 Играть в 3D режиме
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div class="chess-board-wrapper">
+                <div class="chess-board" id="chessBoard"></div>
+            </div>
+
+            <div class="game-mode">
+                <h3>Режим игры:</h3>
+                <div class="mode-buttons">
+                    <button id="twoPlayerBtn" class="btn-mode active">👥 Два игрока</button>
+                    <button id="vsAIBtn" class="btn-mode">🤖 Против ИИ</button>
+                </div>
+                <div id="difficultySelector" style="display: none;">
+                    <h4>Сложность:</h4>
+                    <div class="difficulty-buttons">
+                        <button class="btn-difficulty" data-difficulty="easy">😊 Легко</button>
+                        <button class="btn-difficulty active" data-difficulty="medium">😐 Средне</button>
+                        <button class="btn-difficulty" data-difficulty="hard">😈 Сложно</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="newGameBtn" class="btn btn-primary">🔄 Новая игра</button>
+                <button id="undoBtn" class="btn btn-secondary">↩️ Отменить</button>
+                <button id="hintBtn" class="btn btn-secondary">💡 Подсказка</button>
+            </div>
+
+            <div class="captured-pieces">
+                <div class="captured">
+                    <h3>Съедены белые:</h3>
+                    <div id="whiteCaptured"></div>
+                </div>
+                <div class="captured">
+                    <h3>Съедены черные:</h3>
+                    <div id="blackCaptured"></div>
+                </div>
+            </div>
+
+            <div class="move-history">
+                <h3>История ходов</h3>
+                <div id="moveList"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2 id="gameOverTitle">Игра окончена!</h2>
+            <p id="gameOverMessage"></p>
+            <button id="playAgainBtn" class="btn btn-primary">Играть снова</button>
+        </div>
+    </div>
+
+    <script src="chess.js?v=3"></script>
+    <script src="ai.js?v=3"></script>
+    <script src="app.js?v=3"></script>
+</body>
+</html>
